@@ -1,0 +1,74 @@
+:root{--w:min(92vw,460px);--h:calc(var(--w)*.46);--bz:calc(var(--h)*.075);--orb:calc(var(--h)*.80);--gap:calc(var(--h)*.1);--t:.9s cubic-bezier(.65,0,.25,1)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:#fff;
+  background:linear-gradient(160deg,#6a4fd8 0%,#8b5cf0 45%,#c76fd6 100%);transition:background var(--t)}
+body[data-mode=day]{background:linear-gradient(160deg,#4fb3ee 0%,#8fd3f8 50%,#ffd9a8 100%);color:#16365a}
+.stage{display:grid;justify-items:center;gap:1.1rem;padding:1.5rem}
+
+.toggle{position:relative;width:var(--w);height:var(--h);padding:0;border:0;background:none;cursor:pointer;border-radius:999px;
+  -webkit-tap-highlight-color:transparent;filter:drop-shadow(0 18px 28px rgba(20,10,70,.45));transition:transform .25s}
+.toggle:active{transform:scale(.975)}
+.toggle:focus-visible{outline:3px solid #fff;outline-offset:6px}
+.bezel{position:absolute;inset:0;border-radius:999px;
+  background:linear-gradient(180deg,#f3f1fb 0%,#a9a6c6 30%,#6e6a93 52%,#c9c6e2 78%,#f6f4ff 100%);
+  box-shadow:inset 0 2px 3px #fff,inset 0 -3px 5px rgba(60,50,110,.55)}
+.window{position:absolute;inset:var(--bz);border-radius:999px;overflow:hidden;
+  box-shadow:inset 0 6px 14px rgba(10,5,50,.7),inset 0 -2px 6px rgba(255,255,255,.15)}
+.scene{width:100%;height:100%;display:block}
+
+/* scene colors: night (default) */
+.sky-a{stop-color:#17155a;transition:stop-color var(--t)}.sky-b{stop-color:#6b3fb0;transition:stop-color var(--t)}
+.lake-a{stop-color:#6a3f9c;transition:stop-color var(--t)}.lake-b{stop-color:#2a2370;transition:stop-color var(--t)}
+.glow-a{stop-color:#ff8fc2;stop-opacity:.9;transition:stop-color var(--t)}.glow-b{stop-color:#ff8fc2;stop-opacity:0}
+.m-far{fill:#6a58b4;transition:fill var(--t)}.m-mid{fill:#352f7c;transition:fill var(--t)}
+.forest use{fill:#17184a;transition:fill var(--t)}.shore{fill:#17184a;transition:fill var(--t)}
+.ripples rect{fill:#ffc1e4;opacity:.55;transition:fill var(--t);animation:shimmer 3.2s ease-in-out infinite}
+.ripples rect:nth-child(2){animation-delay:-1s}.ripples rect:nth-child(3){animation-delay:-2s}
+#stars{transition:opacity var(--t)}
+.star{fill:#fff;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes shimmer{0%,100%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+
+/* day */
+body[data-mode=day] .sky-a{stop-color:#4aaef0}body[data-mode=day] .sky-b{stop-color:#ffe2b8}
+body[data-mode=day] .lake-a{stop-color:#a9e2f7}body[data-mode=day] .lake-b{stop-color:#4fa6d8}
+body[data-mode=day] .glow-a{stop-color:#fff3b0}
+body[data-mode=day] .m-far{fill:#9fb7e2}body[data-mode=day] .m-mid{fill:#6f94c8}
+body[data-mode=day] .forest use,body[data-mode=day] .shore{fill:#2f7a5c}
+body[data-mode=day] .ripples rect{fill:#fff}
+body[data-mode=day] #stars{opacity:0}
+
+/* orb */
+.orb{position:absolute;top:50%;left:calc(var(--bz) + var(--gap)*.35);width:var(--orb);height:var(--orb);margin-top:calc(var(--orb)/-2);border-radius:50%;
+  transition:transform var(--t);box-shadow:0 6px 16px rgba(10,5,60,.55),0 0 0 calc(var(--h)*.012) rgba(255,255,255,.55)}
+body[data-mode=day] .orb{transform:translateX(calc(var(--w) - var(--orb) - 2*var(--bz) - var(--gap)*.7))}
+.orb-face{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;transition:opacity var(--t),transform var(--t)}
+.orb-face svg{width:100%;height:100%}
+.night{background:radial-gradient(circle at 32% 28%,#d6c6ff 0%,#8b6cf5 38%,#4a35c4 78%,#3a2aa0 100%);
+  box-shadow:inset 0 0 18px rgba(255,255,255,.55),0 0 28px rgba(150,120,255,.8)}
+.day{background:radial-gradient(circle at 32% 28%,#fff2b8 0%,#ffc247 42%,#ff8a2a 100%);opacity:0;transform:rotate(-90deg) scale(.6);
+  box-shadow:inset 0 0 18px rgba(255,255,255,.6),0 0 30px rgba(255,190,70,.9)}
+body[data-mode=day] .night{opacity:0;transform:rotate(90deg) scale(.6)}
+body[data-mode=day] .day{opacity:1;transform:none}
+.moon{filter:drop-shadow(0 0 6px #fff)}
+.sparkle{fill:#fff;animation:twinkle 2.2s ease-in-out infinite}.s2{animation-delay:-1s}
+.rays{transform-origin:50px 50px;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring{position:absolute;inset:0;border-radius:50%;border:2px solid #fff;opacity:0;pointer-events:none}
+.ring.go{animation:ring .7s ease-out}
+@keyframes ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.7)}}
+
+/* shooting star (night only) */
+.shoot{position:absolute;top:18%;right:12%;width:46px;height:2px;border-radius:2px;opacity:0;pointer-events:none;
+  background:linear-gradient(90deg,#fff,transparent);transform:rotate(-30deg)}
+body[data-mode=night] .shoot{animation:shoot 7s ease-in 2s infinite}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(-30deg)}3%{opacity:1}12%{opacity:0;transform:translate(-90px,52px) rotate(-30deg)}100%{opacity:0}}
+
+/* click burst particles */
+.particle{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;background:#fff;box-shadow:0 0 8px #fff;animation:fly .8s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+
+.status{margin:0;font-size:1.25rem;font-weight:700;letter-spacing:.02em}
+.hint{margin:0;font-size:.9rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
